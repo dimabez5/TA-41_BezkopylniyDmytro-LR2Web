@@ -44,12 +44,31 @@ watch(cart, (items) => {
   catch { /* Сайт продовжує працювати, навіть якщо сховище недоступне. */ }
 }, { deep: true })
 const cartOpen = ref(false)
+const checkout = ref(false)
+const promo = ref('')
+const promoApplied = ref(false)
+const promoMessage = ref('')
+const orderSuccess = ref(false)
 const toast = ref('')
 let toastTimer
 // computed пов'язує товари з їхньою кількістю і автоматично оновлює суми.
 const cartItems = computed(() => cart.value.map((entry) => ({ product: products.find((product) => product.id === entry.id), quantity: entry.quantity })).filter((entry) => entry.product))
 const cartCount = computed(() => cart.value.reduce((sum, item) => sum + item.quantity, 0))
 const cartTotal = computed(() => cartItems.value.reduce((sum, item) => sum + item.product.price * item.quantity, 0))
+const discountAmount = computed(() => promoApplied.value ? Math.round(cartTotal.value * 0.1 * 100) / 100 : 0)
+const finalTotal = computed(() => cartTotal.value - discountAmount.value)
+function applyPromo() {
+  if (promo.value.trim().toUpperCase() === 'RETRO10') { promoApplied.value = true; promoMessage.value = 'Промокод застосовано: знижка 10%.' }
+  else { promoApplied.value = false; promoMessage.value = 'Неправильний промокод. Спробуйте ще раз.' }
+}
+function cancelPromo() { promo.value = ''; promoApplied.value = false; promoMessage.value = '' }
+function clearCart() { cart.value = []; cancelPromo(); checkout.value = false }
+function submitOrder() {
+  if (!cart.value.length) return
+  clearCart()
+  cartOpen.value = false
+  orderSuccess.value = true
+}
 function addToCart(product) {
   const item = cart.value.find((entry) => entry.id === product.id)
   if (item) item.quantity++
@@ -80,5 +99,6 @@ function removeFromCart(id) { cart.value = cart.value.filter((item) => item.id !
   </main>
   <AppFooter />
   <p v-if="toast" class="toast" role="status">{{ toast }}</p>
-  <ShoppingCart v-if="cartOpen" :items="cartItems" :count="cartCount" :total="cartTotal" @close="cartOpen = false" @increase="changeQuantity($event, 1)" @decrease="changeQuantity($event, -1)" @remove="removeFromCart" @clear="cart = []" @keydown.esc.window="cartOpen = false" />
+  <div v-if="orderSuccess" class="success-message" role="status"><span>Дякуємо! Ваше демонстраційне замовлення успішно оформлено</span><button type="button" aria-label="Закрити повідомлення" @click="orderSuccess = false">×</button></div>
+  <ShoppingCart v-if="cartOpen" v-model:promo="promo" :items="cartItems" :count="cartCount" :total="cartTotal" :discount="discountAmount" :final-total="finalTotal" :promo-applied="promoApplied" :promo-message="promoMessage" :checkout="checkout" @close="cartOpen = false; checkout = false" @increase="changeQuantity($event, 1)" @decrease="changeQuantity($event, -1)" @remove="removeFromCart" @clear="clearCart" @apply-promo="applyPromo" @cancel-promo="cancelPromo" @checkout="checkout = true" @back="checkout = false" @submit-order="submitOrder" @keydown.esc.window="cartOpen = false; checkout = false" />
 </template>
