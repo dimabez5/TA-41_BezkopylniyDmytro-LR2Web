@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import AppHeader from './components/AppHeader.vue'
 import AppFooter from './components/AppFooter.vue'
 import ProductCard from './components/ProductCard.vue'
@@ -23,7 +23,26 @@ const filteredProducts = computed(() => {
   return result
 })
 function resetFilters() { search.value = ''; category.value = ''; platform.value = ''; sort.value = 'default' }
-const cart = ref([])
+const STORAGE_KEY = 'retro-lab-store-cart'
+// Відновлюємо лише відомі id та додатні цілі кількості; пошкоджені дані ігноруємо.
+function loadCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')
+    if (!Array.isArray(saved)) return []
+    const seen = new Set()
+    return saved.filter((item) => {
+      if (!item || typeof item.id !== 'string' || seen.has(item.id) || !products.some((product) => product.id === item.id) || !Number.isSafeInteger(item.quantity) || item.quantity <= 0) return false
+      seen.add(item.id)
+      return true
+    }).map(({ id, quantity }) => ({ id, quantity }))
+  } catch { return [] }
+}
+const cart = ref(loadCart())
+// watch із deep відстежує також зміну кількості всередині масиву.
+watch(cart, (items) => {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items.map(({ id, quantity }) => ({ id, quantity })))) }
+  catch { /* Сайт продовжує працювати, навіть якщо сховище недоступне. */ }
+}, { deep: true })
 const cartOpen = ref(false)
 const toast = ref('')
 let toastTimer
