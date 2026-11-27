@@ -6,9 +6,11 @@ defineEmits(['add-to-cart'])
 </script>
 
 <template>
-  <article class="product-card" :class="{ 'is-xbox': product.platform === 'Xbox' }">
-    <div class="product-image" :class="{ 'is-game': product.category === 'Відеоігри' }">
-      <img :src="product.image" :alt="product.name" loading="lazy">
+  <article class="product-card" :class="{ 'is-xbox': product.platform === 'Xbox', 'product-card--game': product.category === 'Відеоігри', 'product-card--vertical-console': ['ps2-fat', 'ps2-slim', 'xbox-360-fat', 'xbox-360'].includes(product.id) }">
+    <div class="product-image">
+      <div class="product-image__area">
+        <img :src="product.image" :alt="product.name" loading="lazy">
+      </div>
     </div>
     <div class="product-content">
       <p class="product-kicker">{{ product.platform }} <span> / </span> {{ product.category }}</p>
