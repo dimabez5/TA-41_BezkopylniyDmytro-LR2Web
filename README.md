@@ -1,38 +1,29 @@
-# retro-lab-store
+# RETRO LAB STORE
 
-This template should help get you started developing with Vue 3 in Vite.
+Комп'ютерний практикум № 2 з вебтехнологій.
 
-## Recommended IDE Setup
+**Виконав:** Безкопильний Дмитро Костянтинович, група ТА-41.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Тема проєкту
 
-## Recommended Browser Setup
+Розроблення адаптивного інтернет-магазину ретро-консолей
+та відеоігор із використанням Vue.js 3.
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## Запуск проєкту
 
-## Customize configuration
+Встановлення залежностей:
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+**npm install**
 
-## Project Setup
+Запуск локального сервера:
 
-```sh
-npm install
-```
+**npm run dev**
 
-### Compile and Hot-Reload for Development
+Створення production-збірки:
 
-```sh
-npm run dev
-```
+**npm run build**
 
-### Compile and Minify for Production
+## Скриншот сайту
 
-```sh
-npm run build
-```
+![RETRO LAB STORE](docs/main.png)
+![RETRO LAB STORE](docs/catalog.png)
