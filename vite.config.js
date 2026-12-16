@@ -1,19 +1,19 @@
-import { fileURLToPath, URL } from 'node:url'
-
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
-import vueDevTools from 'vite-plugin-vue-devtools'
 
-// https://vite.dev/config/
+const php = 'http://127.0.0.1:8000'
+
 export default defineConfig({
-  base: '/TA-41_BezkopylniyDmytro-LR2Web/',
-  plugins: [
-    vue(),
-    vueDevTools(),
-  ],
-  resolve: {
-    alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url)),
-    },
+  plugins: [vue()],
+  // PHP обслуговує public/. Збірка додає в цю папку лише HTML, CSS і JS.
+  publicDir: false,
+  build: {
+    outDir: 'public',
+    emptyOutDir: false,
+  },
+  server: {
+    host: '127.0.0.1',
+    proxy: { '/api': php, '/images': php, '/favicon.ico': php },
+    fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/database/**', '**/runtime/**', '**/*.php'] },
   },
 })

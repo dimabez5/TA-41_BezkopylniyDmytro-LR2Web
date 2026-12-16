@@ -1,5 +1,5 @@
 <script setup>
-import { formatPrice } from '../data/products'
+import { formatPrice } from '../formatPrice'
 defineProps({ item: { type: Object, required: true } })
 // Дочірній компонент не змінює props: усі дії передаються через emit.
 defineEmits(['increase', 'decrease', 'remove'])

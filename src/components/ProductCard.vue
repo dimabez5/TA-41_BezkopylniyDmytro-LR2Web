@@ -1,5 +1,5 @@
 <script setup>
-import { formatPrice } from '../data/products'
+import { formatPrice } from '../formatPrice'
 // Товар надходить через props, а подія передає дію батьківському компоненту.
 defineProps({ product: { type: Object, required: true } })
 defineEmits(['add-to-cart'])

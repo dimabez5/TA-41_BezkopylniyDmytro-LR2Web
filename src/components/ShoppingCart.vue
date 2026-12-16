@@ -1,7 +1,7 @@
 <script setup>
 import CartItem from './CartItem.vue'
 import CheckoutForm from './CheckoutForm.vue'
-import { formatPrice } from '../data/products'
+import { formatPrice } from '../formatPrice'
 defineProps({ items: Array, count: Number, total: Number, discount: Number, finalTotal: Number, promo: String, promoApplied: Boolean, promoMessage: String, checkout: Boolean })
 defineEmits(['close', 'increase', 'decrease', 'remove', 'clear', 'update:promo', 'apply-promo', 'cancel-promo', 'checkout', 'back', 'submit-order'])
 </script>
